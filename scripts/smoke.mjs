@@ -18,12 +18,12 @@ try{
  await page.getByLabel('Email address').fill(email);await page.getByLabel('Password').fill('TestPassword123!');await page.getByRole('button',{name:'Create account'}).click();
  await page.getByRole('heading',{name:'Hello, Smoke.'}).waitFor();await page.getByRole('heading',{name:'No readings for this period'}).waitFor();
  await shot('02-empty-state.png');
- await page.getByRole('button',{name:'Add reading'}).click();await page.getByRole('alert').getByText('Please enter a glucose value.').waitFor();
- await page.getByLabel('Blood glucose').fill('112');await page.getByRole('button',{name:'Add reading'}).click();await page.getByText('Reading added.',{exact:true}).waitFor();await page.getByRole('heading',{name:'Daily readings'}).waitFor();
- await page.getByLabel('Blood glucose').fill('120');await page.getByRole('button',{name:'Add reading'}).click();await page.getByRole('alert').getByText(/already have a Morning/).waitFor();
- await page.getByRole('button',{name:/Edit Morning/}).first().click();assert.equal(await page.getByLabel('Blood glucose').inputValue(),'112');
- await page.getByLabel('Blood glucose').fill('114');await page.getByRole('button',{name:'Save changes'}).click();await page.getByText('Reading updated.',{exact:true}).waitFor();
- await page.getByRole('button',{name:/Delete Morning/}).first().click();await page.getByRole('dialog').getByRole('button',{name:'Delete reading'}).click();await page.getByText('Reading deleted.',{exact:true}).waitFor();await page.getByRole('heading',{name:'No readings for this period'}).waitFor();
+ await page.getByRole('button',{name:'Add reading'}).click();await page.getByRole('alert').filter({hasText:'Please enter a glucose value.'}).waitFor();
+ await page.getByLabel('Blood glucose').fill('112');await page.getByRole('button',{name:'Add reading'}).click();await page.getByRole('status').filter({hasText:'Reading added.'}).waitFor();await page.getByRole('heading',{name:'Daily readings'}).waitFor();
+ await page.getByLabel('Blood glucose').fill('120');await page.getByRole('button',{name:'Add reading'}).click();await page.getByRole('alert').filter({hasText:/already have a Morning/}).waitFor();
+ await page.getByRole('button',{name:/Edit Morning/}).first().click();await page.waitForFunction(()=>document.querySelector('#entry-value')?.value==='112');
+ await page.getByLabel('Blood glucose').fill('114');await page.getByRole('button',{name:'Save changes'}).click();await page.getByRole('status').filter({hasText:'Reading updated.'}).waitFor();
+ await page.getByRole('button',{name:/Delete Morning/}).first().click();await page.getByRole('dialog').getByRole('button',{name:'Delete reading'}).click();await page.getByRole('status').filter({hasText:'Reading deleted.'}).waitFor();await page.getByRole('heading',{name:'No readings for this period'}).waitFor();
  await page.getByRole('button',{name:'Log out'}).click();await page.getByRole('heading',{name:'Welcome back.'}).waitFor();
  // Login seeded demo for visual evidence of reports, all synthetic readings.
  await page.getByLabel('Email address').fill('demo@sweety.example');await page.getByLabel('Password').fill(process.env.DEMO_PASSWORD||'SweetyDemo123!');await page.getByRole('button',{name:'Log in'}).click();await page.getByRole('heading',{name:'Hello, Demo.'}).waitFor();
