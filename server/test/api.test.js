@@ -7,7 +7,6 @@ import pg from 'pg';
 import {createApp} from '../src/app.js';
 import {migrate,schema} from '../src/db.js';
 import {reportRange,todayInZone} from '../src/validation.js';
-import '../src/config.js';
 const config={jwtSecret:'test-secret-only-not-for-production-12345',jwtExpiresIn:'1h',clientOrigin:'http://localhost:5173',timeZone:'Asia/Kolkata'};
 let db,admin,namespace,pglite,api,token,secondToken,firstId;
 const date='2026-10-15';
